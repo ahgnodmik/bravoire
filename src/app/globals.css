@@ -1,0 +1,207 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* white */
+    --foreground: 222.2 84% 4.9%; /* gray-900 */
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: var(--ocean-green-500);
+    --primary-foreground: var(--ocean-green-50);
+    --secondary: var(--ocean-green-100);
+    --secondary-foreground: var(--ocean-green-900);
+    --muted: 210 40% 96%; /* gray-100 */
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%; /* gray-200 */
+    --input: 214.3 31.8% 91.4%;
+    --ring: var(--ocean-green-400);
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 222.2 84% 4.9%; /* gray-900 */
+    --foreground: 210 40% 98%; /* gray-50 */
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: var(--ocean-green-400);
+    --primary-foreground: var(--ocean-green-950);
+    --secondary: var(--ocean-green-700);
+    --secondary-foreground: var(--ocean-green-50);
+    --muted: 217.2 32.6% 17.5%; /* gray-800 */
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%; /* gray-800 */
+    --input: 217.2 32.6% 17.5%;
+    --ring: var(--ocean-green-300);
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* 786px 브레이크포인트를 위한 커스텀 스타일 */
+@media (min-width: 786px) {
+  .marketing-panel-visible {
+    display: block;
+  }
+  
+  .content-with-panel {
+    justify-content: flex-start;
+    padding-left: 2rem;
+  }
+  
+  .main-content-with-panel {
+    max-width: 500px;
+    margin-left: 2rem;
+    margin-right: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content-with-panel {
+    padding-left: 4rem;
+  }
+  
+  .main-content-with-panel {
+    max-width: 600px;
+  }
+}
+
+/* DayPicker table layout 강제 적용 */
+.DayPicker, .DayPicker-wrapper, .rdp-root, .rdp-months, .rdp-month {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+  box-sizing: border-box;
+}
+
+.rdp-month_grid, table.DayPicker-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+}
+
+tr.DayPicker-row, tr.rdp-row {
+  display: table-row;
+  margin: 0;
+  padding: 0;
+}
+
+td.DayPicker-cell, th.DayPicker-head_cell, td.rdp-cell, th.rdp-head_cell {
+  display: table-cell;
+  width: 14.285% !important;
+  height: 3rem;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* Responsive calendar tile width for mobile */
+@media (max-width: 785px) {
+  td.DayPicker-cell, th.DayPicker-head_cell {
+    display: table-cell;
+    width: 14.285%; /* 100% / 7 days */
+    height: 3rem;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0;
+  }
+}
+@media (min-width: 786px) {
+  td.DayPicker-cell, th.DayPicker-head_cell {
+    display: table-cell;
+    width: 3rem;
+    height: 3rem;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0;
+  }
+} 
+
+/* ====== Calendar Custom Day Styles ====== */
+.rdp-today-custom {
+  border: 1.5px solid #748CAB !important;
+  background: #f0f4fa !important;
+}
+.rdp-hasnote-custom {
+  background: #e6f7e6 !important;
+  color: #2F3E46 !important;
+  font-weight: bold;
+}
+.rdp-selected-custom {
+  background: #748CAB !important;
+  color: #fff !important;
+}
+.rdp-day:not(.rdp-selected-custom):not(.rdp-today-custom):not(.rdp-hasnote-custom):hover {
+  background: #f3f3f3;
+}
+
+/* Calendar chevron nav icon gray tone */
+.rdp-nav_button > svg,
+.rdp-nav_button.w-4.h-4 {
+  color: #b0b0b0 !important;
+  transition: color 0.15s;
+}
+.rdp-nav_button:hover > svg,
+.rdp-nav_button.w-4.h-4:hover {
+  color: #888 !important;
+}
+.rdp-nav_button:active > svg,
+.rdp-nav_button.w-4.h-4:active {
+  color: #555 !important;
+} 
+
+/* CSS Variables generated from Kigen.design */
+:root {
+  --ocean-green-50: #cbfcdf;
+  --ocean-green-100: #6ef6b3;
+  --ocean-green-200: #5ed69b;
+  --ocean-green-300: #51ba86;
+  --ocean-green-400: #48a879;
+  --ocean-green-500: #3d9067;
+  --ocean-green-600: #307553;
+  --ocean-green-700: #235a3f;
+  --ocean-green-800: #163d2a;
+  --ocean-green-900: #092216;
+  --ocean-green-950: #04140b;
+}
+[data-theme='dark'] {
+  --ocean-green-50: #163d2a;
+  --ocean-green-100: #235a3f;
+  --ocean-green-200: #307553;
+  --ocean-green-300: #3d9067;
+  --ocean-green-400: #48a879;
+  --ocean-green-500: #51ba86;
+  --ocean-green-600: #5ed69b;
+  --ocean-green-700: #6ef6b3;
+  --ocean-green-800: #cbfcdf;
+  --ocean-green-900: #cbfcdf;
+  --ocean-green-950: #cbfcdf;
+} 
