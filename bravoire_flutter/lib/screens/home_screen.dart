@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
+import '../l10n/app_strings.dart';
 import '../models/bravo_note.dart';
 import '../providers/bravo_provider.dart';
 import '../providers/language_provider.dart';
@@ -9,7 +10,10 @@ import '../theme.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../widgets/bravo_drawer.dart';
 import '../widgets/emotion_selector.dart';
+import '../widgets/memory_card.dart';
 import '../widgets/monthly_grass_chart.dart';
+import '../widgets/note_detail_sheet.dart';
+import '../utils/memory_utils.dart';
 import '../widgets/weekly_emotion_chart.dart';
 import 'all_records_screen.dart';
 
@@ -139,6 +143,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  List<Widget> _buildMemorySection(List<BravoNote> notes, AppStrings s) {
+    final memories = findMemories(notes, DateTime.now());
+    if (memories.isEmpty) return const [];
+    return [
+      MemoryCard(
+        memories: memories,
+        strings: s,
+        onTapNote: (note) => showNoteDetailSheet(
+          context: context,
+          note: note,
+          strings: s,
+        ),
+      ),
+      const SizedBox(height: 16),
+    ];
+  }
+
   Widget _buildBody(List<BravoNote> notes) {
     final s = ref.watch(stringsProvider);
     final bottomScrollPadding = MediaQuery.paddingOf(context).bottom + 88;
@@ -175,7 +196,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SizedBox(height: 8),
               Center(
                 child: Text(
-                  s.subtitle,
+                  s.hookOfDay(DateTime.now()),
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppColors.textSecondary,
@@ -197,7 +219,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       keyboardType: TextInputType.multiline,
                       textInputAction: TextInputAction.newline,
                       decoration: InputDecoration(
-                        hintText: s.bravoHint,
+                        hintText: s.hintOfDay(DateTime.now()),
                         hintStyle: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 14,
@@ -218,6 +240,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+
+              // 그날의 브라보 — 과거 같은 날 기록 회상
+              ..._buildMemorySection(notes, s),
 
               // 감정 리듬 차트
               _SectionCard(

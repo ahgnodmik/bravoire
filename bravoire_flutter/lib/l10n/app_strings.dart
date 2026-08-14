@@ -11,6 +11,15 @@ abstract class AppStrings {
   // ── Home ─────────────────────────────────────────────────────
   String get todaysBravo;
   String get bravoHint;
+  List<String> get dailyHooks;
+  List<String> get dailyHints;
+
+  // ── Memory card ──────────────────────────────────────────────
+  String get memoriesTitle;
+  String get memoryYearAgo;
+  String get memoryHalfYearAgo;
+  String get memoryMonthAgo;
+  String memoriesMore(int count);
   String get saveButton;
   String get emotionRhythm;
   String get bravoHistory;
@@ -126,6 +135,18 @@ abstract class AppStrings {
   String folderName(NoteFolder folder);
 }
 
+// 날짜 기반 회전 문구 — 하루 동안 고정, 날마다 바뀜
+extension DailyCopy on AppStrings {
+  int _dayIndex(DateTime date) =>
+      date.difference(DateTime(date.year, 1, 1)).inDays;
+
+  String hookOfDay(DateTime date) =>
+      dailyHooks[_dayIndex(date) % dailyHooks.length];
+
+  String hintOfDay(DateTime date) =>
+      dailyHints[_dayIndex(date) % dailyHints.length];
+}
+
 // ─── 한국어 ────────────────────────────────────────────────────
 class _KoStrings implements AppStrings {
   const _KoStrings();
@@ -136,6 +157,37 @@ class _KoStrings implements AppStrings {
   String get todaysBravo => '오늘의 브라보';
   @override
   String get bravoHint => '오늘 나는 어떤 칭찬을 받을 만한 일을 했을까?';
+  @override
+  List<String> get dailyHooks => const [
+        '내가 나에게 박수치는 루틴',
+        '오늘도 여기까지 온 당신, 이미 충분해요',
+        '작은 일도 칭찬받을 자격이 있어요',
+        '버텨낸 하루도 브라보예요',
+        '지금 이 순간의 나를 안아주세요',
+        '오늘의 나, 어제보다 한 걸음 더',
+        '누구보다 먼저, 내가 나를 응원할 것',
+        '당신의 하루엔 박수받을 순간이 숨어 있어요',
+        '수고한 나에게 건네는 한마디',
+        '나를 아끼는 가장 쉬운 방법, 기록',
+      ];
+  @override
+  List<String> get dailyHints => const [
+        '오늘 나는 어떤 칭찬을 받을 만한 일을 했을까?',
+        '작지만 해낸 일 하나를 적어보세요',
+        '오늘 몸과 마음을 위해 한 일이 있다면?',
+        '오늘 참아낸 것도 칭찬거리예요',
+        '누군가에게 건넨 친절, 기억나나요?',
+      ];
+  @override
+  String get memoriesTitle => '그날의 브라보';
+  @override
+  String get memoryYearAgo => '1년 전 오늘';
+  @override
+  String get memoryHalfYearAgo => '반년 전 오늘';
+  @override
+  String get memoryMonthAgo => '한 달 전 오늘';
+  @override
+  String memoriesMore(int count) => '외 $count개';
   @override
   String get saveButton => '기록하기';
   @override
@@ -364,6 +416,37 @@ class _EnStrings implements AppStrings {
   @override
   String get bravoHint =>
       'What did I do today that deserves a round of applause?';
+  @override
+  List<String> get dailyHooks => const [
+        'A Routine to Applaud Myself',
+        'You made it here today — that alone is enough',
+        'Small wins deserve applause too',
+        'Getting through the day is a bravo',
+        'Give yourself a hug, right now',
+        'Today\'s me, one step past yesterday',
+        'Before anyone else, cheer for yourself',
+        'Your day hides moments worth applauding',
+        'A kind word for the one who tried today',
+        'The easiest self-care: writing it down',
+      ];
+  @override
+  List<String> get dailyHints => const [
+        'What did I do today that deserves a round of applause?',
+        'Write down one small thing you got done',
+        'Did you do something for your body or mind today?',
+        'What you endured today counts too',
+        'Any kindness you offered someone today?',
+      ];
+  @override
+  String get memoriesTitle => 'Bravo, That Day';
+  @override
+  String get memoryYearAgo => '1 year ago today';
+  @override
+  String get memoryHalfYearAgo => '6 months ago today';
+  @override
+  String get memoryMonthAgo => '1 month ago today';
+  @override
+  String memoriesMore(int count) => '+$count more';
   @override
   String get saveButton => 'Save';
   @override

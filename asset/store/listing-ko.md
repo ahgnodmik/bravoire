@@ -68,3 +68,56 @@ Bravoire(브라부아르)는 매일 나 자신을 칭찬하고 감정을 기록�
 ```
 새로운 디자인으로 단장했어요. 더 깔끔한 화면에서 오늘의 브라보를 기록해 보세요.
 ```
+
+---
+
+# ASO 보완 (2026-08-15)
+
+## 스토어 첫인상 = 감성 후킹 정렬
+- 자세한 설명 첫 줄("오늘 하루, 나에게 박수를 쳐 주세요. 🎉")이 '더보기' 접힘 전 노출 구간 — 앱 내 후킹 문구와 톤 일치시킴
+- 앱 홈 화면도 날짜별 회전 감성 문구 적용됨 (v1.0.8) — 스토어 약속과 첫 실행 경험 일치
+
+## 스크린샷 캡션 제안 (이미지 상단 오버레이용)
+1. "하루 한 줄, 나를 칭찬하는 습관"
+2. "오늘의 기분, 이모지 하나로"
+3. "감정 리듬이 한눈에"
+4. "기록이 쌓이는 칭찬 캘린더"
+5. "검색·백업·PDF까지"
+6. "모든 기록은 내 폰에만"
+
+## 제목 A/B 대안 (30자 이내)
+- A안(현행): `Bravoire - 자기 칭찬 감정 일기`
+- B안: `브라부아르 - 하루 한 줄 칭찬 일기` (한글 표기 검색 대응)
+- 콘솔 실험(스토어 등록정보 실험) 으로 A/B 테스트 권장
+
+## 영문 리스팅 (en-US)
+### Title (30)
+```
+Bravoire - Self-Praise Journal
+```
+### Short description (80)
+```
+Applaud yourself daily. One-line praise journal with mood chart, stored on-device.
+```
+### Full description
+```
+You made it through today — that alone deserves applause. 🎉
+
+Bravoire is a private self-praise journal. Write one line a day about
+something you did well, tag it with a mood emoji, and watch your
+emotion rhythm grow.
+
+■ Features
+• Today's Bravo — one line of self-praise a day
+• Mood emoji check-in
+• Weekly & monthly emotion rhythm chart
+• Praise history calendar
+• Search, CSV export, PDF print
+• Daily reminder
+
+■ Privacy first
+All records stay on your device only. No account, no server.
+Back up anytime with CSV export.
+
+Start the routine of applauding yourself, with Bravoire.
+```

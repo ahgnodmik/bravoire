@@ -1,7 +1,7 @@
 name: bravoire
 description: "내가 나에게 박수치는 루틴 - Bravoire"
 publish_to: 'none'
-version: 1.0.7+8
+version: 1.0.8+9
 
 environment:
   sdk: ^3.7.2
