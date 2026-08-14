@@ -10,8 +10,14 @@ export function saveNotes(notes: BravoNote[]) {
 
 export function loadNotes(): BravoNote[] {
   if (typeof window !== 'undefined') {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      const parsed = data ? JSON.parse(data) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      console.error('Error loading notes:', error);
+      return [];
+    }
   }
   return [];
 }

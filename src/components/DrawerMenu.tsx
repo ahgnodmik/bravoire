@@ -74,15 +74,17 @@ export function DrawerMenu({ open, onClose, showGuide, setShowGuide }: DrawerMen
     const header = [
       "id","title","content","category","folder","createdAt","updatedAt","tags","isFavorite","emotionRating"
     ];
+    // 셀이 =, +, -, @로 시작하면 Excel이 수식으로 실행하므로 ' 접두어로 무력화
+    const sanitizeCell = (value: string) => (/^[=+\-@]/.test(value) ? "'" + value : value);
     const rows = notesToExport.map(note => [
       note.id,
-      '"' + note.title.replace(/"/g, '""') + '"',
-      '"' + note.content.replace(/"/g, '""') + '"',
+      '"' + sanitizeCell(note.title).replace(/"/g, '""') + '"',
+      '"' + sanitizeCell(note.content).replace(/"/g, '""') + '"',
       note.category,
       note.folder,
       note.createdAt,
       note.updatedAt,
-      '"' + (note.tags || []).join(", ").replace(/"/g, '""') + '"',
+      '"' + sanitizeCell((note.tags || []).join(", ")).replace(/"/g, '""') + '"',
       note.isFavorite ? "TRUE" : "FALSE",
       note.emotionRating || ""
     ]);

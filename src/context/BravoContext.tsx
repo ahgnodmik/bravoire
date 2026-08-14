@@ -1,6 +1,6 @@
 "use client"
 
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useRef } from 'react';
 import { BravoNote, BravoFilter, Category, Folder } from '@/types/bravo';
 import { loadNotes, saveNotes } from '../utils/storage';
 import { filterNotes, sortNotes } from '../utils/filterUtils';
@@ -98,6 +98,7 @@ const bravoReducer = (state: BravoState, action: BravoAction): BravoState => {
 
 export function BravoProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(bravoReducer, initialState);
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -105,6 +106,7 @@ export function BravoProvider({ children }: { children: React.ReactNode }) {
         dispatch({ type: 'SET_LOADING', payload: true });
         const notes = await loadNotes();
         dispatch({ type: 'SET_NOTES', payload: notes });
+        hasLoaded.current = true;
       } catch (error) {
         dispatch({
           type: 'SET_ERROR',
@@ -128,7 +130,9 @@ export function BravoProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    if (state.notes.length > 0) {
+    // 초기 로드 완료 전 저장 금지 — 빈 초기 상태가 기존 데이터를 덮어쓰는 것 방지.
+    // 로드 후에는 빈 배열도 저장해야 마지막 노트 삭제가 유지됨.
+    if (hasLoaded.current) {
       saveData();
     }
   }, [state.notes]);

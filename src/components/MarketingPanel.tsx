@@ -54,7 +54,7 @@ export function MarketingPanel() {
             ✨ 오늘부터 시작하세요 ✨
           </div>
           <div className="text-sm font-medium text-[#748CAB]">
-            "나만의 브라보 컬렉션"
+            &ldquo;나만의 브라보 컬렉션&rdquo;
           </div>
         </div>
       </div>

@@ -62,3 +62,9 @@ ios/DerivedData/
 ios/*.xcworkspace/xcuserdata/
 ios/*.xcodeproj/xcuserdata/
 ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Signing keys — never commit
+*.jks
+*.keystore
+key-signing.txt
+key.properties

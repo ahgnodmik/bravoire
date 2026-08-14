@@ -34,12 +34,6 @@ export default function NoteDetail({ params }: { params: { id: string } }) {
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">{note.title}</h1>
         <div className="space-x-2">
-          <Button
-            variant="outline"
-            onClick={() => router.push(`/edit/${params.id}`)}
-          >
-            수정
-          </Button>
           <Button variant="destructive" onClick={handleDelete}>
             삭제
           </Button>

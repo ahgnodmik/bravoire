@@ -44,13 +44,6 @@ export function AdMobBanner({
           data-ad-width={width.toString()}
           data-ad-height={height.toString()}
         />
-        {/* 개발용 플레이스홀더 */}
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-50 text-gray-500 text-sm border-t border-gray-200">
-          <div className="text-center">
-            <div className="font-medium">광고영역</div>
-            <div className="text-xs opacity-75">{width}x{height}</div>
-          </div>
-        </div>
       </div>
     </div>
   )
