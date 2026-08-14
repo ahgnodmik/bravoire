@@ -1,0 +1,45 @@
+name: bravoire
+description: "내가 나에게 박수치는 루틴 - Bravoire"
+publish_to: 'none'
+version: 1.0.7+8
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.5.1
+  shared_preferences: ^2.3.0
+  intl: ^0.19.0
+  table_calendar: ^3.1.0
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
+  permission_handler: ^11.3.1
+  share_plus: ^10.0.0
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  uuid: ^4.4.0
+  google_mobile_ads: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 23
+  adaptive_icon_background: "#2F3E46"
+  adaptive_icon_foreground: "assets/icon/icon.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icon/
+    - assets/fonts/
